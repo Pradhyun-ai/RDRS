@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e14">
+    <title>RDRS | Security Operations Center</title>
+    <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <div>
+                    <h2>RDRS</h2>
+                    <span>SECURITY CENTER</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-label">MONITORING</p>
+                <a href="#overview" class="nav-link active">
+                    <span>◈</span> Overview
+                </a>
+                <a href="#alerts-section" class="nav-link">
+                    <span>⚠</span> Security Alerts
+                </a>
+                <a href="#activity-section" class="nav-link">
+                    <span>⌘</span> File Activity
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>System Online</strong>
+                        <small>API connection status</small>
+                    </div>
+                </div>
+                <div class="sidebar-footer">
+                    RDRS v1.0.0<br>
+                    Ransomware Detection & Response
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">SECURITY OPERATIONS / OVERVIEW</p>
+                    <h1>Security Dashboard</h1>
+                    <p class="subtitle">
+                        Real-time ransomware detection and system monitoring
+                    </p>
+                </div>
+
+                <div class="header-right">
+                    <div class="connection-status">
+                        <span class="status-dot"></span>
+                        <span id="connection-label">Connecting...</span>
+                    </div>
+                    <div class="last-updated">
+                        Last updated
+                        <strong id="last-updated">--:--:--</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section id="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Threat Overview</h2>
+                        <p>Current security posture</p>
+                    </div>
+                    <span class="live-label">
+                        <span class="pulse-dot"></span> LIVE MONITORING
+                    </span>
+                </div>
+
+                <!-- Metric Cards -->
+                <div class="metrics-grid">
+
+                    <div class="metric-card threat-card">
+                        <div class="metric-top">
+                            <span>THREAT SCORE</span>
+                            <span class="metric-icon">◈</span>
+                        </div>
+                        <div class="metric-value">
+                            <strong id="threat-score">--</strong>
+                            <span>/ 100</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="threat-progress" class="progress-fill"></div>
+                        </div>
+                        <p class="metric-description">Current detection score</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>THREAT LEVEL</span>
+                            <span class="metric-icon">⚑</span>
+                        </div>
+                        <div class="metric-value">
+                            <strong id="threat-level" class="level-normal">
+                                Loading
+                            </strong>
+                        </div>
+                        <p class="metric-description" id="threat-description">
+                            Waiting for detection data
+                        </p>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>ACTIVE ALERTS</span>
+                            <span class="metric-icon">⚠</span>
+                        </div>
+                        <div class="metric-value">
+                            <strong id="active-alerts">--</strong>
+                        </div>
+                        <p class="metric-description">
+                            Unacknowledged security alerts
+                        </p>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>RECENT EVENTS</span>
+                            <span class="metric-icon">⌘</span>
+                        </div>
+                        <div class="metric-value">
+                            <strong id="recent-events">--</strong>
+                        </div>
+                        <p class="metric-description">
+                            Events in the latest API response
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Detection Signals -->
+            <section class="panel signals-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Detection Signals</h2>
+                        <p>Signals identified in the current monitoring window</p>
+                    </div>
+                </div>
+                <div id="signals-list" class="signals-list">
+                    <div class="empty-state">Loading detection signals...</div>
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <section class="charts-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>CPU Utilization</h2>
+                            <p>Latest recorded process snapshots</p>
+                        </div>
+                        <span class="chart-unit">%</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cpu-chart"></canvas>
+                    </div>
+                    <p class="chart-note" id="cpu-note">
+                        Waiting for process monitoring data
+                    </p>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>File Entropy</h2>
+                            <p>Entropy values from recent file analysis</p>
+                        </div>
+                        <span class="chart-unit">0–8</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="entropy-chart"></canvas>
+                    </div>
+                    <p class="chart-note" id="entropy-note">
+                        Waiting for file analysis data
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Top Modified Files -->
+            <section id="top-files-section" class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Top Modified Files</h2>
+                        <p>Files with the highest modification counts in recent recorded events</p>
+                    </div>
+                    <span class="panel-count" id="top-files-count">0 FILES</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>FILE PATH</th>
+                                <th>MODIFICATION COUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-files-table">
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    Loading file statistics...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <section id="alerts-section" class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Security Alerts</h2>
+                        <p>Latest recorded security notifications</p>
+                    </div>
+                    <span class="panel-count" id="alert-count">0 ALERTS</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SEVERITY</th>
+                                <th>ALERT</th>
+                                <th>FILE</th>
+                                <th>TIME</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alerts-table">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Loading alerts...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- File Activity -->
+            <section id="activity-section" class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent File Activity</h2>
+                        <p>Latest file-system events captured by RDRS</p>
+                    </div>
+                    <span class="panel-count" id="event-count">0 EVENTS</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>EVENT</th>
+                                <th>FILE PATH</th>
+                                <th>PREVIOUS PATH</th>
+                                <th>TIME</th>
+                            </tr>
+                        </thead>
+                        <tbody id="events-table">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    Loading file events...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <span>RDRS — Ransomware Detection and Response System</span>
+                <span>Monitoring window: <strong id="window-duration">60 seconds</strong></span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="/dashboard/script.js"></script>
+</body>
+</html>

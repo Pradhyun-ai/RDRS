@@ -1,0 +1,22 @@
+monitoring:
+  watch_folders:
+  - data/sandbox
+  recursive: true
+thresholds:
+  rapid_encryption: 40
+  mass_rename: 30
+  high_entropy: 25
+  cpu_spike: 15
+  unknown_program: 10
+entropy:
+  high_entropy_threshold: 7.0
+  sample_size: 65536
+logging:
+  level: INFO
+  directory: logs
+detection:
+  window_seconds: 60
+  modified_files_per_minute: 10
+  rename_count: 5
+  extension_change_count: 3
+  high_entropy_threshold: 7.0

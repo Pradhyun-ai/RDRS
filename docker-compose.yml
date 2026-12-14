@@ -1,0 +1,19 @@
+services:
+  rdrs:
+    build: .
+    container_name: rdrs-app
+
+    ports:
+      - "8001:8000"
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      RDRS_START_MONITORS: "true"
+      RDRS_PROCESS_INTERVAL: "5"
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+
+    restart: unless-stopped
